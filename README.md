@@ -82,4 +82,4 @@ Core SQL models include:
 - `auth_user`: Handles session security. 
 
 ---
-*Developed with modern UI/UX practices and robust backend database engineering.*
+*Developed by Jayadeep.*
