@@ -18,12 +18,12 @@
                 </div>
             </div>
 
-            <!-- Smart Tracker UI -->
+
             <div class="card shadow-sm border-0 pb-5">
                 <div class="card-body p-5">
                     <div class="tracker-wrapper">
                         
-                        <!-- Step 1: Received -->
+
                         <div class="tracker-step {% if order.status in 'received,preparing,transit,completed' %}active{% endif %}">
                             <div class="tracker-icon"><i class="fas fa-clipboard-check"></i></div>
                             <div class="tracker-text">
@@ -32,7 +32,7 @@
                             </div>
                         </div>
 
-                        <!-- Step 2: Preparing -->
+
                         <div class="tracker-step {% if order.status in 'preparing,transit,completed' %}active{% endif %}">
                             <div class="tracker-icon"><i class="fas fa-fire"></i></div>
                             <div class="tracker-text">
@@ -41,7 +41,7 @@
                             </div>
                         </div>
 
-                        <!-- Step 3: Transit / Ready -->
+
                         <div class="tracker-step {% if order.status in 'transit,completed' %}active{% endif %}">
                             <div class="tracker-icon">
                                 {% if order.order_type == 'delivery' %}
@@ -61,7 +61,7 @@
                             </div>
                         </div>
 
-                        <!-- Step 4: Completed -->
+
                         <div class="tracker-step {% if order.status == 'completed' %}active{% endif %}">
                             <div class="tracker-icon">
                                 {% if order.order_type == 'delivery' %}
