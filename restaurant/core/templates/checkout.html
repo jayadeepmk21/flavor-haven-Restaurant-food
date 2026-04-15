@@ -170,7 +170,6 @@ function toggleForm() {
     const phoneInput = document.getElementById('phone');
     const addressInput = document.getElementById('address');
     
-    // Hide error automatically when switching
     document.getElementById('table-error').classList.add('d-none');
 
     if (isDelivery) {
@@ -189,33 +188,27 @@ function toggleForm() {
 }
 
 function selectTable(element, tableNumber) {
-    // Remove selection from all tables
     document.querySelectorAll('.table-seat').forEach(seat => {
         seat.classList.remove('selected');
     });
     
-    // Add selection to clicked table
     element.classList.add('selected');
     
-    // Set hidden input value
     document.getElementById('table_number').value = tableNumber;
     
-    // Hide error if shown
     document.getElementById('table-error').classList.add('d-none');
 }
 
-// Form validation intercept
 document.querySelector('form').addEventListener('submit', function(e) {
     const isDineIn = document.getElementById('dine_in').checked;
     const tableValue = document.getElementById('table_number').value;
     
     if (isDineIn && !tableValue) {
-        e.preventDefault(); // Stop submission
+        e.preventDefault();
         document.getElementById('table-error').classList.remove('d-none');
     }
 });
 
-// Run on page load
 document.addEventListener("DOMContentLoaded", function() {
     toggleForm();
 });
