@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="section-title">🛒 Your Cart</h2>
+    </div>
+
+    {% if cart_items %}
+    <div class="cart-container">
+        <div class="table-responsive">
+            <table class="table cart-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in cart_items %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                {% if entry.item.image %}
+                                <img src="{{ entry.item.image }}" alt="{{ entry.item.name }}"
+                                    class="cart-item-img me-3">
+                                {% else %}
+                                <div class="cart-item-img me-3 d-flex align-items-center justify-content-center bg-secondary rounded">
+                                    <i class="fas fa-utensils text-white"></i>
+                                </div>
+                                {% endif %}
+                                <div>
+                                    <strong>{{ entry.item.name }}</strong>
+                                    <br><small class="text-muted">{{ entry.item.get_category_display }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>₹{{ entry.item.price }}</td>
+                        <td>
+                            <div class="qty-controls">
+                                <a href="{% url 'update_qty' entry.item.id 'decrease' %}" class="btn btn-qty">
+                                    <i class="fas fa-minus"></i>
+                                </a>
+                                <span class="qty-value">{{ entry.qty }}</span>
+                                <a href="{% url 'update_qty' entry.item.id 'increase' %}" class="btn btn-qty">
+                                    <i class="fas fa-plus"></i>
+                                </a>
+                            </div>
+                        </td>
+                        <td><strong>₹{{ entry.subtotal }}</strong></td>
+                        <td>
+                            <a href="{% url 'remove_item' entry.item.id %}" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-summary">
+            <div class="d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Total: <span class="text-highlight">₹{{ total }}</span></h4>
+                <div>
+                    <a href="{% url 'menu' %}" class="btn btn-outline-custom me-2">
+                        <i class="fas fa-plus me-1"></i>Add More
+                    </a>
+                    <a href="{% url 'checkout' %}" class="btn btn-custom-primary btn-lg">
+                        <i class="fas fa-check-circle me-1"></i>Place Order
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+        <h4 class="text-muted">Your cart is empty</h4>
+        <p class="text-muted">Looks like you haven't added anything to your cart yet</p>
+        <a href="{% url 'menu' %}" class="btn btn-custom-primary btn-lg mt-3">
+            <i class="fas fa-book-open me-1"></i>Browse Menu
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

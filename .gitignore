@@ -1,0 +1,19 @@
+# Environments
+.env
+.venv
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Django stuff
+*.sqlite3
+db.sqlite3
+media/
+static_root/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store

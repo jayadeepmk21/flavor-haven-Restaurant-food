@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white p-4">
+                    <h4 class="mb-0"><i class="fas fa-lock me-2"></i>Secure Checkout</h4>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form method="POST" action="{% url 'checkout' %}">
+                        {% csrf_token %}
+                        <!-- Order Type Selection -->
+                        <h5 class="mb-3">How would you like to receive your food?</h5>
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="order_type" id="delivery" value="delivery" checked onchange="toggleForm()">
+                                <label class="btn btn-outline-primary w-100 py-3" for="delivery">
+                                    <i class="fas fa-motorcycle fa-2x mb-2 d-block"></i>Home Delivery
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="order_type" id="dine_in" value="dine_in" onchange="toggleForm()">
+                                <label class="btn btn-outline-primary w-100 py-3" for="dine_in">
+                                    <i class="fas fa-chair fa-2x mb-2 d-block"></i>Dine-In
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Customer Name (Common) -->
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Customer Name</label>
+                            <input type="text" name="customer_name" class="form-control" value="{{ request.user.username|default:'Guest' }}" required>
+                        </div>
+
+                        <!-- Delivery Fields -->
+                        <div id="delivery-fields">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Phone Number</label>
+                                <input type="tel" name="phone" id="phone" class="form-control" placeholder="10-digit mobile number">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Delivery Address</label>
+                                <textarea name="address" id="address" class="form-control" rows="3" placeholder="Enter complete address"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Dine-In Fields -->
+                        <div id="dine-in-fields" class="d-none text-center">
+                            <label class="form-label text-muted d-block text-start mb-3">Select Your Table</label>
+                            
+                            <input type="hidden" name="table_number" id="table_number">
+                            <div id="table-error" class="text-danger d-none small mb-2 text-start"><i class="fas fa-exclamation-circle"></i> Please select a table to proceed.</div>
+
+                            <div class="restaurant-map mx-auto mt-3 p-4 border rounded bg-white">
+                                <div class="kitchen-area mb-4 text-muted small fw-bold">FRONT DESK / ENTRANCE</div>
+                                
+                                <div class="table-grid">
+                                    <div class="table-seat" onclick="selectTable(this, 'T1')">T1</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T2')">T2</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T3')">T3</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T4')">T4</div>
+                                    
+                                    <div class="table-seat" onclick="selectTable(this, 'T5')">T5</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T6')">T6</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T7')">T7</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T8')">T8</div>
+                                    
+                                    <div class="table-seat" onclick="selectTable(this, 'T9')">T9</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T10')">T10</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T11')">T11</div>
+                                    <div class="table-seat" onclick="selectTable(this, 'T12')">T12</div>
+                                </div>
+                                
+                                <div class="map-legend mt-4 d-flex justify-content-center">
+                                    <div class="d-flex align-items-center me-4"><div class="legend-box available"></div> <span class="small text-muted ms-2">Available</span></div>
+                                    <div class="d-flex align-items-center"><div class="legend-box selected"></div> <span class="small text-muted ms-2">Selected</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        
+                        <!-- Order Summary Box -->
+                        <div class="bg-light p-3 rounded mb-4 d-flex justify-content-between align-items-center border">
+                            <h5 class="mb-0">Amount to Pay:</h5>
+                            <h4 class="text-primary mb-0 fw-bold">₹{{ total }}</h4>
+                        </div>
+
+                        <button type="submit" class="btn btn-custom-primary btn-lg w-100">
+                            <i class="fas fa-check-circle me-1"></i> Confirm & Place Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Restaurant Map Styling */
+.restaurant-map {
+    width: 100%;
+    max-width: 400px;
+    background: #f8f9fa;
+}
+
+.kitchen-area {
+    padding: 10px;
+    background: #e9ecef;
+    border-radius: 5px;
+    letter-spacing: 2px;
+}
+
+.table-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 0 auto;
+}
+
+.table-seat {
+    aspect-ratio: 1;
+    border: 2px solid #20c997;
+    color: #20c997;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.table-seat:hover {
+    background: rgba(32, 201, 151, 0.1);
+}
+
+.table-seat.selected {
+    background: #20c997;
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(32, 201, 151, 0.3);
+}
+
+.legend-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.legend-box.available {
+    border: 2px solid #20c997;
+}
+
+.legend-box.selected {
+    background: #20c997;
+}
+</style>
+
+<script>
+function toggleForm() {
+    const isDelivery = document.getElementById('delivery').checked;
+    const deliveryFields = document.getElementById('delivery-fields');
+    const dineInFields = document.getElementById('dine-in-fields');
+    
+    const phoneInput = document.getElementById('phone');
+    const addressInput = document.getElementById('address');
+    
+    // Hide error automatically when switching
+    document.getElementById('table-error').classList.add('d-none');
+
+    if (isDelivery) {
+        deliveryFields.classList.remove('d-none');
+        dineInFields.classList.add('d-none');
+        
+        phoneInput.setAttribute('required', 'required');
+        addressInput.setAttribute('required', 'required');
+    } else {
+        deliveryFields.classList.add('d-none');
+        dineInFields.classList.remove('d-none');
+
+        phoneInput.removeAttribute('required');
+        addressInput.removeAttribute('required');
+    }
+}
+
+function selectTable(element, tableNumber) {
+    // Remove selection from all tables
+    document.querySelectorAll('.table-seat').forEach(seat => {
+        seat.classList.remove('selected');
+    });
+    
+    // Add selection to clicked table
+    element.classList.add('selected');
+    
+    // Set hidden input value
+    document.getElementById('table_number').value = tableNumber;
+    
+    // Hide error if shown
+    document.getElementById('table-error').classList.add('d-none');
+}
+
+// Form validation intercept
+document.querySelector('form').addEventListener('submit', function(e) {
+    const isDineIn = document.getElementById('dine_in').checked;
+    const tableValue = document.getElementById('table_number').value;
+    
+    if (isDineIn && !tableValue) {
+        e.preventDefault(); // Stop submission
+        document.getElementById('table-error').classList.remove('d-none');
+    }
+});
+
+// Run on page load
+document.addEventListener("DOMContentLoaded", function() {
+    toggleForm();
+});
+</script>
+{% endblock %}

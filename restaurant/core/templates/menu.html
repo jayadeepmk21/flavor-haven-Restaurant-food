@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="section-title">Food Menu</h2>
+        <p class="text-muted">Choose from our delicious selection</p>
+    </div>
+
+    <div class="category-tabs mb-4">
+        <a href="{% url 'menu' %}" class="category-tab {% if current_category == 'all' %}active{% endif %}">
+            <i class="fas fa-th-large me-1"></i>All
+        </a>
+        <a href="{% url 'menu' %}?category=starters"
+            class="category-tab {% if current_category == 'starters' %}active{% endif %}">
+            <i class="fas fa-pepper-hot me-1"></i>Starters
+        </a>
+        <a href="{% url 'menu' %}?category=main"
+            class="category-tab {% if current_category == 'main' %}active{% endif %}">
+            <i class="fas fa-drumstick-bite me-1"></i>Main Course
+        </a>
+        <a href="{% url 'menu' %}?category=desserts"
+            class="category-tab {% if current_category == 'desserts' %}active{% endif %}">
+            <i class="fas fa-ice-cream me-1"></i>Desserts
+        </a>
+        <a href="{% url 'menu' %}?category=drinks"
+            class="category-tab {% if current_category == 'drinks' %}active{% endif %}">
+            <i class="fas fa-glass-whiskey me-1"></i>Drinks
+        </a>
+    </div>
+
+    {% if items %}
+    <div class="row g-4">
+        {% for item in items %}
+        <div class="col-md-4 col-sm-6">
+            <div class="food-card">
+                <div class="food-card-img-wrapper">
+                    {% if item.image %}
+                    <img src="{{ item.image }}" alt="{{ item.name }}" class="food-card-img">
+                    {% else %}
+                    <div class="food-card-img d-flex align-items-center justify-content-center bg-secondary">
+                        <i class="fas fa-utensils fa-3x text-white"></i>
+                    </div>
+                    {% endif %}
+                    <span class="food-card-badge">{{ item.get_category_display }}</span>
+                </div>
+                <div class="food-card-body">
+                    <h5 class="food-card-title">{{ item.name }}</h5>
+                    <p class="food-card-desc">{{ item.description|truncatewords:15 }}</p>
+                    <div class="food-card-footer">
+                        <span class="food-card-price">₹{{ item.price }}</span>
+                        <a href="{% url 'add_to_cart' item.id %}" class="btn btn-custom-primary btn-sm">
+                            <i class="fas fa-cart-plus me-1"></i>Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">No items found in this category</h4>
+        <a href="{% url 'menu' %}" class="btn btn-custom-primary mt-3">View All Items</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

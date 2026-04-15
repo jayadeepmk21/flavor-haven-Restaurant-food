@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+        <h1 class="hero-title">Welcome to <span class="text-highlight">Flavor Haven</span></h1>
+        <p class="hero-subtitle">Experience the finest Indian cuisine crafted with love and tradition</p>
+        <a href="{% url 'menu' %}" class="btn btn-custom-primary btn-lg mt-3">
+            <i class="fas fa-book-open me-2"></i>Order Now
+        </a>
+    </div>
+</section>
+
+{% if featured %}
+<section class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="section-title">Featured Dishes</h2>
+        <p class="text-muted">Our most popular items, loved by everyone</p>
+    </div>
+
+    <div class="row g-4">
+        {% for item in featured %}
+        <div class="col-md-4">
+            <div class="food-card">
+                <div class="food-card-img-wrapper">
+                    {% if item.image %}
+                    <img src="{{ item.image }}" alt="{{ item.name }}" class="food-card-img">
+                    {% else %}
+                    <div class="food-card-img d-flex align-items-center justify-content-center bg-secondary">
+                        <i class="fas fa-utensils fa-3x text-white"></i>
+                    </div>
+                    {% endif %}
+                    <span class="food-card-badge">{{ item.get_category_display }}</span>
+                </div>
+                <div class="food-card-body">
+                    <h5 class="food-card-title">{{ item.name }}</h5>
+                    <p class="food-card-desc">{{ item.description|truncatewords:12 }}</p>
+                    <div class="food-card-footer">
+                        <span class="food-card-price">₹{{ item.price }}</span>
+                        <a href="{% url 'add_to_cart' item.id %}" class="btn btn-custom-primary btn-sm">
+                            <i class="fas fa-cart-plus me-1"></i>Add to Cart
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'menu' %}" class="btn btn-outline-custom btn-lg">
+            View Full Menu <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+    </div>
+</section>
+{% endif %}
+
+<section class="info-section">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="fas fa-clock fa-2x mb-3 text-highlight"></i>
+                    <h5>Fast Delivery</h5>
+                    <p class="text-muted">Get your food delivered hot & fresh within 30 minutes</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="fas fa-leaf fa-2x mb-3 text-highlight"></i>
+                    <h5>Fresh Ingredients</h5>
+                    <p class="text-muted">We use only the freshest and highest quality ingredients</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="fas fa-star fa-2x mb-3 text-highlight"></i>
+                    <h5>5-Star Quality</h5>
+                    <p class="text-muted">Rated 5 stars by thousands of happy customers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
